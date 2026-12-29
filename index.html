@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupa Licita · Licitações do seu ramo, todos os dias, no seu e-mail</title>
+<meta name="description" content="A Lupa Licita consulta diariamente o Portal Nacional de Contratações Públicas (PNCP) e envia à sua empresa somente as licitações compatíveis com o que ela fornece.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Serifa"; src: url("assets/NotoSerif-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Serifa"; src: url("assets/NotoSerif-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Serifa"; src: url("assets/NotoSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Texto"; src: url("assets/OpenSans.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Texto"; src: url("assets/OpenSansBold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --papel: #f4efe4;
+    --papel-claro: #fbf8f1;
+    --tinta: #1a1a1a;
+    --tinta-suave: #4a4741;
+    --azul: #12355b;
+    --ouro: #b8860b;
+    --filete: #1a1a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--papel); }
+  body {
+    font-family: "Texto", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--tinta);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px 48px;
+  }
+  a { color: var(--azul); }
+  .serifa { font-family: "Serifa", Georgia, serif; }
+
+  /* Cabeçalho do jornal */
+  .faixa {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--tinta-suave);
+    border-bottom: 1px solid var(--filete);
+    padding: 14px 0 8px;
+  }
+  .cabecalho { text-align: center; padding: 22px 0 16px; }
+  .marca { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--azul); }
+  .marca img { width: 58px; height: 58px; border-radius: 10px; }
+  .marca span { font-family: "Serifa", Georgia, serif; font-weight: 700; font-size: clamp(40px, 7vw, 72px); letter-spacing: -0.01em; line-height: 1; }
+  .lema { font-family: "Serifa", Georgia, serif; font-style: italic; color: var(--tinta-suave); margin-top: 10px; font-size: 16px; }
+  .filete-duplo { border-top: 3px double var(--filete); border-bottom: 1px solid var(--filete); height: 6px; }
+
+  /* Manchete */
+  .manchete { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; padding: 38px 0 40px; border-bottom: 1px solid var(--filete); }
+  .chapeu { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ouro); font-weight: 700; margin-bottom: 12px; }
+  h1 { font-family: "Serifa", Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -0.015em; }
+  .linha-fina { font-size: 18.5px; color: var(--tinta-suave); margin: 20px 0 26px; max-width: 34em; }
+  .botao {
+    display: inline-block; background: var(--azul); color: #fff; text-decoration: none;
+    font-weight: 700; padding: 14px 24px; border-radius: 2px; font-size: 16px;
+  }
+  .botao:hover { background: #0c2643; }
+  .nota-botao { font-size: 14px; color: var(--tinta-suave); margin-top: 10px; }
+
+  /* Recorte com o exemplo real */
+  .recorte { background: var(--papel-claro); border: 1px solid #cfc6b4; padding: 22px 24px 18px; box-shadow: 3px 3px 0 #ddd3c0; align-self: start; }
+  .recorte-titulo { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-suave); border-bottom: 1px solid #cfc6b4; padding-bottom: 8px; margin-bottom: 14px; }
+  .recorte h2 { font-family: "Serifa", Georgia, serif; font-size: 23px; line-height: 1.2; }
+  .criterio { font-size: 14px; color: var(--tinta-suave); margin: 4px 0 14px; }
+  .resumo { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); margin-bottom: 6px; }
+  .resumo div { padding: 8px 10px; }
+  .resumo div + div { border-left: 1px solid #cfc6b4; }
+  .resumo b { display: block; font-family: "Serifa", Georgia, serif; font-size: 20px; }
+  .resumo small { font-size: 12.5px; color: var(--tinta-suave); }
+  .item { padding: 12px 0; border-bottom: 1px solid #e3dccd; }
+  .item:last-of-type { border-bottom: 0; }
+  .item p { font-weight: 700; font-size: 15px; line-height: 1.4; }
+  .item .orgao { font-weight: 400; font-size: 13px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.02em; margin-top: 2px; }
+  .item .valores { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 14px; }
+  .item .valores strong { font-size: 15.5px; }
+  .item a { font-size: 13.5px; font-weight: 700; }
+  .legenda { font-family: "Serifa", Georgia, serif; font-style: italic; font-size: 13px; color: var(--tinta-suave); margin-top: 10px; }
+
+  /* Seções */
+  section { padding: 38px 0 40px; border-bottom: 1px solid var(--filete); }
+  .secao-titulo { font-family: "Serifa", Georgia, serif; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 22px; }
+  .tres-colunas { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tres-colunas > div { padding: 0 26px; }
+  .tres-colunas > div:first-child { padding-left: 0; }
+  .tres-colunas > div:last-child { padding-right: 0; }
+  .tres-colunas > div + div { border-left: 1px solid #b9b0a0; }
+  .numero { font-family: "Serifa", Georgia, serif; font-weight: 700; font-size: 46px; line-height: 1; color: var(--azul); }
+  h3 { font-family: "Serifa", Georgia, serif; font-size: 21px; line-height: 1.25; margin: 10px 0 8px; }
+  .duas-colunas { columns: 2; column-gap: 48px; column-rule: 1px solid #b9b0a0; }
+  .duas-colunas p { break-inside: avoid; margin-bottom: 14px; }
+  .abertura::first-letter { font-family: "Serifa", Georgia, serif; font-weight: 700; float: left; font-size: 64px; line-height: 0.86; padding: 6px 8px 0 0; color: var(--azul); }
+  .ramos { margin-top: 6px; font-family: "Serifa", Georgia, serif; font-style: italic; }
+
+  .perguntas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 48px; }
+  .pergunta { padding: 14px 0; border-top: 1px solid #b9b0a0; }
+  .pergunta h4 { font-family: "Serifa", Georgia, serif; font-size: 18px; margin-bottom: 4px; }
+  .pergunta p { color: var(--tinta-suave); }
+
+  .privacidade { font-size: 15px; color: var(--tinta-suave); max-width: 52em; }
+  .privacidade p + p { margin-top: 10px; }
+
+  .contato { text-align: center; }
+  .contato h2 { font-family: "Serifa", Georgia, serif; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; margin-bottom: 12px; }
+  .contato p { color: var(--tinta-suave); margin-bottom: 22px; }
+  .contato .email { display: block; margin-top: 14px; font-size: 15px; }
+
+  footer { padding-top: 22px; font-size: 13.5px; color: var(--tinta-suave); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    body { padding: 0 18px 40px; font-size: 16px; }
+    .manchete { grid-template-columns: 1fr; gap: 30px; padding-top: 28px; }
+    .tres-colunas { grid-template-columns: 1fr; }
+    .tres-colunas > div { padding: 18px 0; }
+    .tres-colunas > div + div { border-left: 0; border-top: 1px solid #b9b0a0; }
+    .duas-colunas { columns: 1; }
+    .perguntas { grid-template-columns: 1fr; }
+    .faixa span:last-child { display: none; }
+    .marca img { width: 44px; height: 44px; }
+    .resumo b { font-size: 17px; white-space: nowrap; }
+    .resumo div { padding: 8px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="faixa">
+  <span id="data-hoje">Brasília, DF</span>
+  <span>Edição diária</span>
+  <span>Dados do Portal Nacional de Contratações Públicas</span>
+</div>
+
+<header class="cabecalho">
+  <a class="marca" href="./"><img src="assets/icone.svg" alt=""><span>Lupa Licita</span></a>
+  <p class="lema">Alertas diários de licitações para empresas que fornecem ao poder público</p>
+</header>
+<div class="filete-duplo"></div>
+
+<main>
+  <div class="manchete">
+    <div>
+      <p class="chapeu">Licitações por e-mail</p>
+      <h1>As licitações do seu ramo, todos os dias, no e-mail da sua empresa.</h1>
+      <p class="linha-fina">A Lupa Licita consulta diariamente o Portal Nacional de Contratações Públicas e envia à sua empresa somente as contratações compatíveis com os produtos que ela fornece, nos estados de interesse e acima do valor mínimo definido.</p>
+      <a class="botao" href="mailto:radar.de.licitacoes.alertas@gmail.com?subject=Teste%20gratuito%20da%20Lupa%20Licita&amp;body=Ol%C3%A1%2C%20gostar%C3%ADamos%20de%20testar%20a%20Lupa%20Licita.%0A%0AEmpresa%3A%20%0AProdutos%20ou%20servi%C3%A7os%3A%20%0AEstados%20de%20interesse%3A%20%0AValor%20m%C3%ADnimo%20(opcional)%3A%20%0A">Solicitar teste gratuito</a>
+      <p class="nota-botao">Gratuito durante o período de testes. Não é necessário informar dados de pagamento.</p>
+    </div>
+
+    <aside class="recorte" aria-label="Exemplo de alerta">
+      <p class="recorte-titulo">Exemplo real de alerta</p>
+      <h2>3 contratações novas para a sua empresa</h2>
+      <p class="criterio">Critérios: mobiliário, poltronas, uniformes · Goiás</p>
+      <div class="resumo">
+        <div><b>3</b><small>no total</small></div>
+        <div><b>04/01</b><small>próximo prazo</small></div>
+        <div><b>R$ 2,7 mi</b><small>maior valor</small></div>
+      </div>
+      <div class="item">
+        <p>Aquisição de kits de uniformes escolares, mochilas, estojos, tênis e sandálias escolares.</p>
+        <p class="orgao">Município de Itaberaí · GO</p>
+        <div class="valores"><strong>R$ 2.734.378,80</strong><span>propostas até 04/01/2027</span></div>
+        <a href="https://pncp.gov.br/app/editais/02451938000153/2026/413">Ver edital no PNCP →</a>
+      </div>
+      <div class="item">
+        <p>Aquisição de poltronas para o Centro de Hemodiálise do município, pela Secretaria Municipal de Saúde.</p>
+        <p class="orgao">Município de Goianira · GO</p>
+        <div class="valores"><strong>R$ 437.936,00</strong><span>propostas até 05/01/2027</span></div>
+        <a href="https://pncp.gov.br/app/editais/01291707000167/2026/106">Ver edital no PNCP →</a>
+      </div>
+      <div class="item">
+        <p>Aquisição de equipamentos, mobiliários, eletroeletrônicos e materiais permanentes para a rede socioassistencial.</p>
+        <p class="orgao">Município de Anápolis · GO</p>
+        <div class="valores"><strong>R$ 219.965,02</strong><span>propostas até 06/01/2027</span></div>
+        <a href="https://pncp.gov.br/app/editais/01067479000146/2027/4">Ver edital no PNCP →</a>
+      </div>
+      <p class="legenda">Pregões eletrônicos reais, publicados no PNCP entre 14 e 17 de dezembro de 2026. Os prazos podem já ter encerrado.</p>
+    </aside>
+  </div>
+
+  <section aria-labelledby="como">
+    <h2 class="secao-titulo" id="como">Como funciona</h2>
+    <div class="tres-colunas">
+      <div>
+        <p class="numero">1</p>
+        <h3>A empresa informa o que fornece</h3>
+        <p>Produtos ou serviços, estados de atuação e, se desejar, um valor mínimo por contratação. Basta responder a um e-mail.</p>
+      </div>
+      <div>
+        <p class="numero">2</p>
+        <h3>A consulta é feita todos os dias</h3>
+        <p>Os pregões eletrônicos publicados no PNCP no dia anterior são lidos e filtrados de acordo com os critérios da sua empresa.</p>
+      </div>
+      <div>
+        <p class="numero">3</p>
+        <h3>O alerta chega pela manhã</h3>
+        <p>Um e-mail com o resumo do dia, o valor estimado, o prazo para envio de propostas e o link para o edital de cada contratação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quem">
+    <h2 class="secao-titulo" id="quem">Para quem é</h2>
+    <div class="duas-colunas">
+      <p class="abertura">Todos os dias úteis, centenas de pregões eletrônicos são publicados no Portal Nacional de Contratações Públicas por prefeituras, câmaras municipais, autarquias e órgãos estaduais e federais. Acompanhar esse volume manualmente toma tempo e faz com que boas oportunidades passem despercebidas, principalmente em empresas que não têm uma equipe dedicada a licitações.</p>
+      <p>A Lupa Licita foi criada para essas empresas: fornecedores que já vendem ao poder público, ou que desejam começar, e precisam saber das contratações do seu ramo a tempo de preparar a proposta.</p>
+      <p class="ramos">Mobiliário · Uniformes e confecção · Material de escritório · Limpeza e higiene · Informática · Equipamentos · Serviços de manutenção · e outros ramos</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="perguntas">
+    <h2 class="secao-titulo" id="perguntas">Perguntas frequentes</h2>
+    <div class="perguntas">
+      <div class="pergunta">
+        <h4>Quanto custa?</h4>
+        <p>O serviço é gratuito durante o período de testes. Não é necessário informar dados de pagamento.</p>
+      </div>
+      <div class="pergunta">
+        <h4>A Lupa Licita é um serviço do governo?</h4>
+        <p>Não. É um projeto independente. As informações vêm do Portal Nacional de Contratações Públicas, que é público e aberto a qualquer cidadão.</p>
+      </div>
+      <div class="pergunta">
+        <h4>Quais licitações são enviadas?</h4>
+        <p>Pregões eletrônicos publicados no PNCP por órgãos de todo o país, filtrados pelos produtos, estados e valor mínimo escolhidos pela sua empresa.</p>
+      </div>
+      <div class="pergunta">
+        <h4>É possível alterar os critérios?</h4>
+        <p>Sim, a qualquer momento. Basta escrever para o e-mail de contato informando o que deseja mudar.</p>
+      </div>
+      <div class="pergunta">
+        <h4>Como cancelar o recebimento?</h4>
+        <p>Cada alerta traz a opção de cancelar a inscrição. O cancelamento também pode ser pedido pelo e-mail de contato.</p>
+      </div>
+      <div class="pergunta">
+        <h4>O alerta substitui a leitura do edital?</h4>
+        <p>Não. O alerta indica a oportunidade. As condições de participação estão sempre no edital publicado pelo órgão.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacidade">
+    <h2 class="secao-titulo" id="privacidade">Privacidade</h2>
+    <div class="privacidade">
+      <p>Guardamos apenas o e-mail de recebimento e os critérios de busca informados pela empresa. Esses dados são usados exclusivamente para o envio dos alertas e não são vendidos nem compartilhados com terceiros. O envio dos e-mails é feito pela plataforma Brevo.</p>
+      <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), a empresa pode, a qualquer momento, pedir a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:radar.de.licitacoes.alertas@gmail.com">radar.de.licitacoes.alertas@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="contato" aria-labelledby="contato">
+    <h2 id="contato">Sua empresa quer receber os alertas?</h2>
+    <p>Envie um e-mail informando os produtos que fornece e os estados de interesse. A configuração é feita em até um dia útil.</p>
+    <a class="botao" href="mailto:radar.de.licitacoes.alertas@gmail.com?subject=Teste%20gratuito%20da%20Lupa%20Licita&amp;body=Ol%C3%A1%2C%20gostar%C3%ADamos%20de%20testar%20a%20Lupa%20Licita.%0A%0AEmpresa%3A%20%0AProdutos%20ou%20servi%C3%A7os%3A%20%0AEstados%20de%20interesse%3A%20%0AValor%20m%C3%ADnimo%20(opcional)%3A%20%0A">Solicitar teste gratuito</a>
+    <a class="email" href="mailto:radar.de.licitacoes.alertas@gmail.com">radar.de.licitacoes.alertas@gmail.com</a>
+  </section>
+</main>
+
+<footer>
+  <span>Lupa Licita é um projeto independente de Henrique Lopes, Brasília, DF. Não é vinculado a nenhum órgão público.</span>
+  <span>Fonte dos dados: <a href="https://pncp.gov.br">pncp.gov.br</a></span>
+</footer>
+
+<script>
+  // Data do dia na faixa do jornal, como numa edição impressa
+  var hoje = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("data-hoje").textContent = "Brasília, DF · " + hoje;
+</script>
+</body>
+</html>
